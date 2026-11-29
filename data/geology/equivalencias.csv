@@ -1,4 +1,4 @@
-﻿fuente,cod_orig,codigo,unidad,grupo_lito,eq_cod,eq_tipo,referencia,justificacion
+fuente,cod_orig,codigo,unidad,grupo_lito,eq_cod,eq_tipo,referencia,justificacion
 Jorquera,Csmg,Csmg,Monzogranito del Carbonífero Superior,Intrusivas,Csmg,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
 Jorquera,PlHaf,PlHaf,Depósitos aluviales y fluviales del Pleistoceno Superior-Holoceno,Depositos fluviales-aluviales,PlHaf,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
 Jorquera,Plfa,Plfa,Depósitos fluviales y aluviales del Pleistoceno Medio,Depositos fluviales-aluviales,Plfa,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
@@ -17,20 +17,6 @@ Jorquera,CPed,CPed,Complejo Metamórfico Dóllimo,Metasedimentarias,CPed,Codigo 
 Jorquera,Ksq,Ksq,Formación Quiriquina,Sedimentarias marinas,Ksq,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
 Jorquera,Hl,Hl,Depósitos lacustres del Holoceno,Depositos lacustres,Hl,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
 Jorquera,Han,Han,Depósitos antrópicos,Depositos antropicos,Han,Codigo de origen,Jorquera 2023,No cambia la confianza de la digitalizacion original.
-Chanco,Hf/Hl1,Hf/Hl1,Hf / Hl1 sin diferenciar,Sin caracterizacion confirmada,Hf/Hl1,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,Plsl,Plsl,Unidad Plsl,Sin caracterizacion confirmada,Plsl,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,He,He,Unidad He,Sin caracterizacion confirmada,He,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,Ksq,Ksq,Formación Quiriquina,Sedimentarias marinas,Ksq,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,CPed,CPed,Complejo Metamórfico Dóllimo,Metasedimentarias,CPed,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,MPeb,MPeb,Estratos del Estero Batuco,Sedimentarias marinas,MPeb,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,PPlgm,PPlgm,Estratos de El Guindo-Mieres,Depositos fluviales-aluviales,PPlgm,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,DPelt,DPelt,Complejo Metamórfico Las Toscas,Metasedimentarias,DPelt,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,Trsmcn,Trsmcn,Complejo Intrusivo Molco-Cerro Name,Intrusivas,Trsmcn,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,PlHl,PlHl,Unidad PlHl,Sin caracterizacion confirmada,PlHl,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,DPecq,DPecq,Unidad DPecq,Sin caracterizacion confirmada,DPecq,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,SIN_ASIG,SIN_ASIG,Sin asignar,Sin caracterizacion confirmada,SIN_ASIG,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,Plsi,Plsi,Unidad Plsi,Sin caracterizacion confirmada,Plsi,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
-Chanco,Csmg,Csmg,Monzogranito del Carbonífero Superior,Intrusivas,Csmg,Preliminar; carta sin leyenda,Carta Chanco sin leyenda,No cambia la confianza de la digitalizacion original.
 Gajardo,SIN_ASIG,SIN_ASIG,Cauce sin unidad geologica identificable,Sin caracterizacion confirmada,,Pendiente,Digitalizacion preliminar,Sin unidad identificada.
 Gajardo,PlHstm,PlHstm,Sedimentos de terrazas marinas,Depositos de terrazas marinas,,Sin equivalente asignado,Gajardo leyenda,Se conserva unidad de terrazas marinas sin equipararla con unidades sin leyenda de Chanco.
 Gajardo,Hsva,Hsva,Sedimentos de valles actuales,Depositos fluviales,Hf,Analogia de ambiente,Gajardo leyenda; Jorquera mapa 2023,"Valles actuales y depositos fluviales: agrupacion funcional, no correlacion de cuerpos."

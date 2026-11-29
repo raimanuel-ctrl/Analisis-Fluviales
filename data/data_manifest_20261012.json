@@ -34,18 +34,18 @@
     },
     {
       "path": "data/geology/Geologia_unidades.shp",
-      "bytes": 14311272,
-      "sha256": "c9bd668000449871a808ec0318a0aa2af1e3ccb3fe6342cf61810e92f28713aa"
+      "bytes": 12924072,
+      "sha256": "006c737d72dfbb0b0127f71ba6ab96a75cb97820a51a53f9ed8b65b8d44833e6"
     },
     {
       "path": "data/geology/Geologia_unidades.shx",
-      "bytes": 5348,
-      "sha256": "ab68cd1c05dd7906e1dce7cf0e0fac2f7ff857ee8cdf27cd9b0c6e893d6d3b39"
+      "bytes": 3812,
+      "sha256": "29ae7f79f684372ee6e1c82e32296dd31f851a04edc20e937ef7fb950b251562"
     },
     {
       "path": "data/geology/Geologia_unidades.dbf",
-      "bytes": 781874,
-      "sha256": "b329ee55f8c112ba477f0bc1fbb304b0e39b7961dc79c5eecd86a0458dab34a4"
+      "bytes": 553202,
+      "sha256": "0a68bb2920710c35bbd777bee7f50587a494fea8316840fe156bb27dc6d6bec3"
     },
     {
       "path": "data/geology/Geologia_unidades.prj",
@@ -59,23 +59,23 @@
     },
     {
       "path": "data/geology/Geologia_unidades.qml",
-      "bytes": 10338,
-      "sha256": "190b8318a131728246a06c74393c0375eac17e777933acef5b74138f4b6b2ada"
+      "bytes": 8570,
+      "sha256": "60347b01e97785f39024c7bca9f36832625f10cd1a468e57be1a2b4b84774292"
     },
     {
       "path": "data/geology/Geologia_unidades_colores_Jorquera_20261009.qml",
-      "bytes": 77677,
-      "sha256": "2d70734d160b8abc1265839719144f8c25862996e20446c5d108dbb47f3e2e09"
+      "bytes": 67917,
+      "sha256": "2e887043e68be3432eb1f7b39f7763a0bff6ec01874c83b886ef49a6b7af0f81"
     },
     {
       "path": "data/geology/equivalencias.csv",
-      "bytes": 7223,
-      "sha256": "eb74ea43c6c1c3f77053d9df9f4fe732f80fe32aeae07e4f4efb1878bbd8790a"
+      "bytes": 4686,
+      "sha256": "472326b91a61a00978a6cac12eb92dc45346249942a8198051ea96b66a16a03e"
     },
     {
       "path": "data/geology/LEEME.txt",
-      "bytes": 3092,
-      "sha256": "c703eca6fbd89bb98bc2b3d11674049249939478b273bd11b71b2c5e76ecdadb"
+      "bytes": 669,
+      "sha256": "2d80104709314b0726ed7848255089fbb4b5b10b065a70f9c462b997b1b3f542"
     },
     {
       "path": "data/outlets/outlets_20261005.csv",
@@ -83,14 +83,10 @@
       "sha256": "ffcedb8a3d8c6b9f2e6e98de0739da47fd25475525b6905bed754a42afc63e12"
     },
     {
-      "path": "data/geology/Geologia_unidades_20261012.zip",
-      "bytes": 9909757,
-      "sha256": "65b57f5edf8d9ef1379305a65d7449a79340e31aed531d4bf6eb5750abb8a298"
-    },
-    {
       "path": "data/outlets/rios_outlets_20261012.zip",
       "bytes": 91368,
       "sha256": "774bfef5d073e64b7fcbfa8ffce26397f67ccecdf63d65d9227355b609aadcbf"
     }
-  ]
+  ],
+  "actualizacion_cartografica": "2026-11-29"
 }

@@ -15,12 +15,16 @@
   },
   "geology": {
     "crs": "EPSG:32718",
-    "features": 656,
+    "features": 464,
     "geometry_types": [
       "MultiPolygon",
       "Polygon"
     ],
-    "valid": true
+    "valid": true,
+    "fuentes": {
+      "Jorquera": 448,
+      "Gajardo": 16
+    }
   },
   "outlets_shapefile": {
     "crs": "EPSG:32718",
