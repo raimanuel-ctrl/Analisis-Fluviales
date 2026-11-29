@@ -85,7 +85,7 @@
     {
       "numero": 16,
       "origen": "lamina",
-      "pie": "Figura 16. Comparación de K en escala logarítmica para θ = 0,40 y n = 1. Las barras grises representan rangos litológicos de Stock y Montgomery (1999). Curepto se representa con su error de 1σ y RS-3 con la media y envolvente de sus dos ajustes. Los círculos y triángulos distinguen KG y KP propios por río y MIS. Unidades: m⁰·²/año. Las barras de KG y KP propios representan la envolvente de Pₜ físicos y T ±5 ka, con la geometría de calibración fija.",
+      "pie": "Figura 16. Comparación de K en escala logarítmica para θ = 0,40 y n = 1. Las barras grises representan rangos litológicos de Stock y Montgomery (1999). Curepto se representa con su error de 1σ y RS-3 con la media y envolvente de sus dos ajustes. Los círculos y triángulos distinguen KG y KP propios por río y MIS. Unidades: m⁰,²/año. Las barras de KG y KP propios representan la envolvente de Pₜ físicos y T ±5 ka, con la geometría de calibración fija.",
       "sha256_png": "1c5af8ab70359f8fa38d9015d3b9d0cf0177a04f27a297cd3fc61d6a8212c3e4"
     },
     {

@@ -133,8 +133,8 @@
     },
     {
       "archivo": "datos/graficos/inventario_figuras.json",
-      "bytes": 28375,
-      "sha256": "64619d517907cac7cb8f2d776d63068aad9d59dcb0876a1d4b7e6958ad013c3b"
+      "bytes": 28374,
+      "sha256": "2dfae1d39d21de1729abd0beba8353ab396e40eca0e1e5678a4f98e6e9c12b0d"
     },
     {
       "archivo": "datos/graficos/JM2015_OD_alicuotas.csv",
@@ -513,8 +513,8 @@
     },
     {
       "archivo": "tablas_memoria/indice.json",
-      "bytes": 9348,
-      "sha256": "3c578d35a72fbf67c970f0ee99694181484680db43815d96247ee900bea8912d"
+      "bytes": 9343,
+      "sha256": "9e03bdb8071d25f6c65a71cc2d3abb849703e45204a60804e79a1bd0d75dd779"
     },
     {
       "archivo": "tablas_memoria/README.md",
@@ -553,13 +553,13 @@
     },
     {
       "archivo": "tablas_memoria/Tabla_07.csv",
-      "bytes": 367,
-      "sha256": "3dcde6db38220257519d9fddf635631b152b8e2214106a524ccf914816942429"
+      "bytes": 371,
+      "sha256": "65f0cfcff1c25bfc82e579ee238d42711bd6d641c2f9e868543ffccff3ce58f0"
     },
     {
       "archivo": "tablas_memoria/Tabla_08.csv",
-      "bytes": 314,
-      "sha256": "71616305862397bdd7a9d5cbc5f4459b03bd4ea532f63b399ad31fd1f0e7049e"
+      "bytes": 318,
+      "sha256": "985f74f3ddf8c34e8802577afb3897d572eb9f7c66cd11eae82af5b3ec26b82c"
     },
     {
       "archivo": "tablas_memoria/Tabla_09.csv",
@@ -578,8 +578,8 @@
     },
     {
       "archivo": "tablas_memoria/Tabla_12.csv",
-      "bytes": 550,
-      "sha256": "1940935e4e81a446863043334d7606050134a31541a689f73e9a14b4c5a48871"
+      "bytes": 549,
+      "sha256": "3cbba36aa1d0fd93fc7e7863203669ad4385e33c90ec81092050774232aae12a"
     },
     {
       "archivo": "tablas_memoria/Tabla_13.csv",

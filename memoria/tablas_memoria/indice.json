@@ -42,17 +42,17 @@
   {
     "numero": 9,
     "archivo": "Tabla_09.csv",
-    "pie": "Tabla 9. KG nominal por asociación río–MIS, en ×10⁻⁵ m⁰·²/año. Los valores repetidos corresponden a una misma intersección. El rango combina los Pₜ retenidos con T ±5 ka y representa sensibilidad geométrica y cronológica."
+    "pie": "Tabla 9. KG nominal por asociación río–MIS, en ×10⁻⁵ m⁰,²/año. Los valores repetidos corresponden a una misma intersección. El rango combina los Pₜ retenidos con T ±5 ka y representa sensibilidad geométrica y cronológica."
   },
   {
     "numero": 10,
     "archivo": "Tabla_10.csv",
-    "pie": "Tabla 10. Coeficientes centrales por método y MIS. K en ×10⁻⁵ m⁰·²/año. Se utiliza el promedio de los K nominales de los Pₜ físicos distintos, sin promediar entre MIS. ΔK = 100 × (KP − KG)/KG. Reloca corresponde aquí al caso uniforme de referencia."
+    "pie": "Tabla 10. Coeficientes centrales por método y MIS. K en ×10⁻⁵ m⁰,²/año. Se utiliza el promedio de los K nominales de los Pₜ físicos distintos, sin promediar entre MIS. ΔK = 100 × (KP − KG)/KG. Reloca corresponde aquí al caso uniforme de referencia."
   },
   {
     "numero": 11,
     "archivo": "Tabla_11.csv",
-    "pie": "Tabla 11. Efecto de la altura de referencia sobre KG, en ×10⁻⁵ m⁰·²/año. Se mantienen B, la edad MIS y la geometría, y se buscan nuevamente los Pₜ con cada altura. El cambio se calcula respecto del escenario DEM. Reloca representa la calibración uniforme."
+    "pie": "Tabla 11. Efecto de la altura de referencia sobre KG, en ×10⁻⁵ m⁰,²/año. Se mantienen B, la edad MIS y la geometría, y se buscan nuevamente los Pₜ con cada altura. El cambio se calcula respecto del escenario DEM. Reloca representa la calibración uniforme."
   },
   {
     "numero": 12,
@@ -82,7 +82,7 @@
   {
     "numero": 17,
     "archivo": "Tabla_17.csv",
-    "pie": "Tabla 17. Ensayo de altura en Reloca C2, con sus promedios por Pₜ físico en ambos dominios. La frontera permanece fija. K en ×10⁻⁵ m⁰·²/año, τ y RMSE en ka. El escenario JM es una alternativa de sensibilidad y conserva los tres Pₜ admisibles."
+    "pie": "Tabla 17. Ensayo de altura en Reloca C2, con sus promedios por Pₜ físico en ambos dominios. La frontera permanece fija. K en ×10⁻⁵ m⁰,²/año, τ y RMSE en ka. El escenario JM es una alternativa de sensibilidad y conserva los tres Pₜ admisibles."
   },
   {
     "numero": 18,
@@ -117,7 +117,7 @@
   {
     "numero": 24,
     "archivo": "Tabla_24.csv",
-    "pie": "Tabla 24. K nominal por fuente de altura y Pₜ, en ×10⁻⁵ m⁰·²/año. «Medio» corresponde al Pₜ intermedio real. Las etiquetas coincidentes se conservan como una misma solución física."
+    "pie": "Tabla 24. K nominal por fuente de altura y Pₜ, en ×10⁻⁵ m⁰,²/año. «Medio» corresponde al Pₜ intermedio real. Las etiquetas coincidentes se conservan como una misma solución física."
   },
   {
     "numero": 25,
