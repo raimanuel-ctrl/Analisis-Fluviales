@@ -3,8 +3,6 @@
 No DEM routing, spatial terrace matching or automatic KP acceptance is performed.
 """
 from pathlib import Path
-import json
-from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
@@ -49,12 +47,21 @@ def tiempo(chi, origen, k_inferior, k_superior=None, frontera=None):
 
 def tiempos_finales():
     """Recompute saved choices, with C2 only for Reloca."""
-    t = leer('escenarios_tiempo.csv').copy()
+    reference = leer('Tiempos_y_alzamiento_adoptados.csv')
+    origins = leer('origenes_temporales.csv').set_index('rid')
+    catalog = leer('catalogo_kp.csv').set_index('rid')
+    t = reference.drop(columns=['tau_G_ka', 'tau_P_ka', 'desnivel_m', 'U_G_mm_anio', 'U_P_mm_anio']).copy()
+    for col in ['chi_origen_m', 'z_origen_m']:
+        t[col] = t.rid.map(origins[col])
+    t['chi_kp_m'] = t.rid.map(catalog.chi_m)
+    t['z_kp_m'] = t.rid.map(catalog.z_m)
     border = float(leer('reloca_fronteras.csv').query("frontera == 'C2'").chi_m.iloc[0])
+    t['desnivel_m'] = t.z_kp_m - t.z_origen_m
     for method in ['G', 'P']:
         t[f'tau_{method}_ka'] = [float(tiempo(r.chi_kp_m, r.chi_origen_m,
             getattr(r, f'K_{method}_inferior_m02_anio'), getattr(r, f'K_{method}_superior_m02_anio'),
             border if r.rid == 6 else None)) for r in t.itertuples()]
+        t[f'U_{method}_mm_anio'] = t.desnivel_m / t[f'tau_{method}_ka']
     return t
 
 
@@ -69,8 +76,7 @@ def alzamiento_tramo(t=None):
                 estado_kp=r.estado_kp, latitud_sur=r.latitud_sur,
                 z_kp_m=r.z_kp_m, z_origen_m=r.z_origen_m,
                 desnivel_m=r.z_kp_m-r.z_origen_m, tau_ka=tau,
-                U_KP_mm_anio=(r.z_kp_m-r.z_origen_m)/tau,
-                cota_absoluta_sobre_tau_mm_anio=r.z_kp_m/tau))
+                U_KP_mm_anio=(r.z_kp_m-r.z_origen_m)/tau))
     return pd.DataFrame(output)
 
 
@@ -109,110 +115,3 @@ def calibrar_reloca():
                 tau_kp_ka=float(tiempo(kp.chi_m, origin, lower, upper, c.chi_m)) if valid else np.nan,
                 RMSE_geometrico_ka=float(np.sqrt(np.mean(np.square(residuals)))) if valid else np.nan))
     return pd.DataFrame(output)
-
-
-def incision_ventanas():
-    """The fits are saved inputs. Only the conversion K * ksn is repeated here."""
-    d = leer('ajustes_incision_ventanas.csv').copy()
-    d['E_mm_anio'] = 1000*d.K_G_m02_anio*d.ksn_m08
-    return d
-
-
-def verificar():
-    t = tiempos_finales()
-    for method in ['G', 'P']:
-        np.testing.assert_allclose(t[f'tau_{method}_ka'], t[f'tau_{method}_referencia_ka'], rtol=1e-11, atol=1e-8)
-    kp = leer('catalogo_kp.csv')
-    assert len(kp) == 17 and kp.id_kp.is_unique
-    assert set(kp.query("estado_kp == 'potencial'").rid) == {11, 14, 17}
-    assert 7 not in set(kp.rid)
-    for r in kp.itertuples():
-        p = perfil(r.rid)
-        np.testing.assert_allclose(np.interp(r.s_m, p.distancia_m, p.elevacion_m), r.z_m, atol=1e-5, rtol=0)
-    means = calibraciones_centrales()
-    assert int(means.n_pt_fisicos.sum()) == 18
-    # Temporal calibration closes for individual PTs, not generally for their mean K.
-    cal = leer('calibraciones_k_por_pt.csv')
-    np.testing.assert_allclose((cal.chi_pt_m-cal.chi_b_m)/(cal.K_G_m02_anio*FACTOR*1000),cal.edad_mis_ka,atol=1e-8)
-    for r in means.itertuples():
-        use = t.query('rid == @r.rid and mis == @r.mis')
-        if r.rid in [6, 7] or use.empty:
-            continue
-        np.testing.assert_allclose(use.K_G_inferior_m02_anio, r.K_G_m02_anio, rtol=1e-11)
-        np.testing.assert_allclose(use.K_P_inferior_m02_anio, r.K_P_m02_anio, rtol=1e-11)
-    c2 = calibrar_reloca().query("frontera == 'C2'").set_index('mis_donante')
-    for r in t.query('rid == 6').itertuples():
-        np.testing.assert_allclose(c2.loc[r.mis,'tau_kp_ka'], r.tau_G_ka, rtol=1e-11)
-    d = incision_ventanas()
-    np.testing.assert_allclose(d.E_mm_anio, d.E_referencia_mm_anio, atol=1e-10)
-    s = resumen_sur(t).query("mis == '5e' and metodo == 'G'").iloc[0]
-    np.testing.assert_allclose([s.minimo_ka,s.maximo_ka,s.promedio_ka], [459.98591851363926,1185.0913621200295,793.8155006626856],atol=1e-7)
-    return dict(catalogo_kp=17,kp_potenciales=3,rio_sin_kp='R07',casos_calibracion=len(means),
-        pt_fisicos=18,escenarios_tiempo=len(t),ajustes_incision=len(d),
-        tiempos_coinciden_con_referencia=True,C2_recalculado=True,
-        alcance='Reproduccion numerica desde derivados. No se reejecuta extraccion D8 desde el DEM.')
-
-
-def figuras(out, t=None):
-    import matplotlib.pyplot as plt
-    t = tiempos_finales() if t is None else t
-    kp = leer('catalogo_kp.csv')
-    with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,
-                         'axes.spines.right':False,'svg.fonttype':'none','pdf.fonttype':42}):
-        fig, axs = plt.subplots(2,1,figsize=(10,7),layout='constrained')
-        for rid in range(1,19):
-            p = perfil(rid);ax=axs[0 if rid <= 9 else 1]
-            ax.plot(p.chi_m/1000,p.elevacion_m,lw=.9,label=f'R{rid:02d}')
-            for k in kp[kp.rid.eq(rid)].itertuples():
-                ax.scatter(k.chi_m/1000,k.z_m,marker='*',s=75,facecolors='white' if k.estado_kp=='potencial' else '#262626',edgecolors='#262626',zorder=5)
-        for ax in axs:
-            ax.set(xlabel='χ desde el origen del perfil exportado (km)',ylabel='Elevación DEM (m)');ax.grid(alpha=.15);ax.legend(ncol=5,fontsize=8)
-        _guardar(fig,out,'01_perfiles_chi_y_kp')
-        fig, ax = plt.subplots(figsize=(10,4),layout='constrained')
-        for mis,mark in [('5c','s'),('5e','o')]:
-            q=t[t.mis.eq(mis)]
-            for method,colour,offset in [('G','#126080',-.06),('P','#b55b0c',.06)]:
-                for pot in [False,True]:
-                    a=q[q.estado_kp.eq('potencial')==pot]
-                    ax.scatter(a.rid+offset,a[f'tau_{method}_ka'],marker=mark,facecolors='white' if pot else colour,edgecolors=colour,label=f'K_{method}, MIS {mis}'+(' · potencial' if pot else ''))
-        ax.set(xlabel='Río (orden norte a sur)',ylabel='τ del tramo adoptado (ka)',xticks=range(1,19));ax.legend(ncol=2,fontsize=8);ax.grid(alpha=.15)
-        _guardar(fig,out,'02_tiempos_propagacion')
-        u=alzamiento_tramo(t).query("metodo == 'G' and mis == '5e'")
-        fig, ax = plt.subplots(figsize=(10,4),layout='constrained')
-        for pot in [False,True]:
-            a=u[u.estado_kp.eq('potencial')==pot]
-            ax.scatter(a.latitud_sur,a.U_KP_mm_anio,facecolors='white' if pot else '#126080',edgecolors='#126080',label='KP potencial' if pot else 'KP reconocido')
-            for r in a.itertuples():ax.annotate(f'R{r.rid:02d}',(r.latitud_sur,r.U_KP_mm_anio),xytext=(4,5),textcoords='offset points',fontsize=8)
-        ax.set(xlabel='Latitud (°S) · norte a sur',ylabel='U_KP = Δz / τ (mm/año)',ylim=(0,None));ax.legend();ax.grid(alpha=.15)
-        _guardar(fig,out,'03_alzamiento_medio_condicionado')
-
-
-def _guardar(fig,out,name):
-    import matplotlib.pyplot as plt
-    for ext in ['png','svg']:
-        fig.savefig(Path(out)/f'{name}.{ext}',dpi=250,facecolor='white')
-    plt.close(fig)
-
-
-def ejecutar(output=None, con_figuras=True):
-    report=verificar()
-    out=Path(output) if output else BASE/'resultados'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')
-    out.mkdir(parents=True,exist_ok=False)
-    t=tiempos_finales()
-    for name,df in [('calibraciones_k_centrales',calibraciones_centrales()),('tiempos_kp',t),
-                    ('alzamiento_medio_tramo',alzamiento_tramo(t)),('resumen_seis_receptores',resumen_sur(t)),
-                    ('reloca_fronteras_recalculadas',calibrar_reloca()),('incision_ventanas',incision_ventanas())]:
-        df.to_csv(out/f'{name}.csv',index=False)
-    if con_figuras:figuras(out,t)
-    (out/'verificacion.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-    return out,report
-
-
-if __name__=='__main__':
-    import argparse
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path)
-    parser.add_argument('--sin-figuras',action='store_true')
-    args=parser.parse_args()
-    out,report=ejecutar(args.output,not args.sin_figuras)
-    print(json.dumps(report,ensure_ascii=False,indent=2));print(out)

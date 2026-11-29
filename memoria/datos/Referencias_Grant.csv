@@ -1,0 +1,3 @@
+﻿referencia,id,K,K_min,K_max,intervalo,fuente
+"Curepto, Mataquito",Curepto_CT3,2.3153e-06,2.12511e-06,2.50549e-06,±1σ reportada de K; incluye E de CT-3 transferida y error de pendiente,"Long, repositorio Mataquito, NB08, commit c551b961553ed4ecb1e30451fee4edce18b4c55c"
+"RS-3, río Rapel",RS3_Rapel,5.2703e-06,3.74983e-06,6.0920400000000005e-06,"Media aritmética de dos ajustes de la misma muestra; envolvente de sus errores reportados, sin asignar confianza conjunta","Long, comunicación personal; identidad RS-3 confirmada por el autor el 10/11/2026"

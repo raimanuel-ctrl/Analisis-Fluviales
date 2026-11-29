@@ -1,82 +1,126 @@
-"""Build the original local review tools with public derived inputs."""
+"""Genera dos visores de consulta con perfiles, ajustes y catálogos vigentes."""
+
+import argparse
+from contextlib import nullcontext
 from pathlib import Path
-import base64
-import gzip
-import json
-import sys
-from datetime import datetime, timezone
 
-BASE=Path(__file__).resolve().parents[1]
+import numpy as np
+import plotly.graph_objects as go
+import rasterio
+from rasterio.enums import Resampling
 
+from . import analisis as analysis
+from . import comparar_quiebres as comparison
 
-def generar_explorador(output=None):
-    source=BASE/'herramientas/explorador_kp'
-    raw=(source/'datos_visores.json').read_bytes()
-    data=json.loads(raw)
-    assert data['initial']['mediciones']==[]
-    payload=base64.b64encode(gzip.compress(raw,compresslevel=7,mtime=0)).decode('ascii')
-    panels=''
-    for i,label in enumerate(['Panel A','Panel B']):
-        panels+=f'''<section class="panel"><div class="panelhead"><strong>{label}</strong><select id="p{i}Type" aria-label="Tipo de perfil {label}"><option value="long">Longitudinal</option><option value="chi">χ–elevación</option><option value="tau">τ–elevación</option></select><div><button id="p{i}Reset">Perfil completo</button><button id="p{i}PNG">PNG</button></div></div><div class="regctrl"><label><input id="p{i}Reg" type="checkbox">Regresión en χ</label><select id="p{i}Scope" aria-label="Alcance de ajuste {label}"><option value="full">Perfil completo</option><option value="3000">3 km por lado</option></select><span>Sin zoom</span><label>Excluir ±<input id="p{i}Gap" type="number" value="100" min="0" max="5000" step="25" aria-label="Exclusion en metros {label}">m</label><button id="p{i}Cross" disabled>Guardar cruce</button></div><div class="canvasbox" id="p{i}Box"><canvas id="p{i}Base"></canvas><canvas class="overlay" id="p{i}Overlay" tabindex="0" aria-label="Perfil interactivo {label}"></canvas></div><div class="regstats" id="p{i}Stats">Mueve el cursor cerca del cauce.</div></section>'''
-    text=(source/'index.template.html').read_text(encoding='utf-8')
-    for key,value in [('__PANELS__',panels),('__MODEL__',(source/'model.js').read_text(encoding='utf-8')),
-                      ('__PAYLOAD__',payload),('__UI__',(source/'ui.js').read_text(encoding='utf-8'))]:
-        text=text.replace(key,value)
-    dest=Path(output) if output else BASE/'visores/Explorador_KP.html'
-    dest.parent.mkdir(exist_ok=True,parents=True);dest.write_text(text,encoding='utf-8')
-    return dest
+COLORS = ("#4e9baf", "#177862", "#104e76")
 
 
-def generar_b_3d(output=None, rids=None, paso_m=None, semiancho_ew_m=1000.,semilargo_ns_m=2000.):
-    """No original spatial terrace catalogue is included in the public viewer.
-
-    Read a compatible, authorized local CSV by configuring terrazas_opcional.
-    An HTML regenerated with that CSV embeds its points and must remain local.
-    """
-    import pandas as pd
-    from . import analisis as a
-    support=BASE/'herramientas/visor_b_3d'
-    if str(support) not in sys.path:sys.path.insert(0,str(support))
-    import swath_b_3d as sb
-    import visor_rios_swath as vr
-    cfg=json.loads((BASE/'configuracion.json').read_text(encoding='utf-8'))
-    dem=Path(cfg['dem'])
-    if not dem.is_absolute():dem=BASE/dem
-    if not dem.is_file() or dem.stat().st_size<1000:
-        raise FileNotFoundError('Descarga el DEM mediante Git LFS y revisa configuracion.json antes de regenerar el relieve.')
-    cols=['terrace_id','este_utm18s_m','norte_utm18s_m','mis_asignado','elevacion_m',
-          'error_elevacion_m','edad_referencia_ka','incertidumbre_edad_ka']
-    pts=pd.DataFrame(columns=cols)
-    if cfg.get('terrazas_opcional'):
-        t=Path(cfg['terrazas_opcional']);t=t if t.is_absolute() else BASE/t
-        pts=pd.read_csv(t)
-    cases=[]
-    for b in a.leer('selecciones_b.csv').itertuples():
-        if rids is not None and b.rid not in rids:continue
-        band=sb.preparar_banda(dem,b.x_b_m,b.y_b_m,semiancho_ew_m,semilargo_ns_m,paso_m=paso_m)
-        profile=a.perfil(b.rid)
-        fig=sb.graficar_banda(band,b.rio,b.id_b,perfil_rio=profile,
-            puntos_JM=pts if not pts.empty else None,exageracion_vertical=1.)
-        context,context_pts=sb.mapa_contexto_terrazas(band,pts,perfil_rio=profile,semilado_m=3000.)
-        if pts.empty:context.update_layout(title='Contexto del relieve y cauce · rectángulo = recorte del swath 3D')
-        cases.append(dict(banda=band,figura=fig,caso_B=b.id_b,rid=b.rid,rio=b.rio,mis=b.mis,
-                          contexto=context,terrazas_contexto=context_pts,perfil_rio=profile,
-                          semilado_contexto_m=3000.,exageracion_vertical=1.))
-    if not cases:raise ValueError('No hay casos B para los rios solicitados.')
-    dest=Path(output) if output else BASE/'resultados'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')/'Visor_B_3D.html'
-    dest.parent.mkdir(exist_ok=True,parents=True)
-    out=vr.exportar_visor(cases,dest.parent,nombre=dest.name,mostrar_5e=not pts.empty,mostrar_5c=not pts.empty)
-    if pts.empty:
-        text=out.read_text(encoding='utf-8').replace('<header><h1>','<header><p><b>Versión pública:</b> relieve, cauces y B adoptados. El catálogo espacial de terrazas se aporta externamente. Los clics registran candidatos de revisión.</p><h1>')
-        out.write_text(text,encoding='utf-8')
-    return out
+def selector(fig, identifiers, title):
+    steps = []
+    for identifier in dict.fromkeys(identifiers):
+        steps.append(dict(label=identifier, method="update",
+                          args=[{"visible": [p == identifier for p in identifiers]},
+                                {"title": f"{title} · {identifier}"}]))
+    first = identifiers[0]
+    for trace, identifier in zip(fig.data, identifiers):
+        trace.visible = identifier == first
+    fig.update_layout(template="plotly_white", title=f"{title} · {first}",
+                      updatemenus=[dict(buttons=steps, direction="down", x=0, y=1.18)],
+                      margin={"t": 125, "b": 35, "r": 25})
 
 
-if __name__=='__main__':
-    import argparse
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('visor',choices=['kp','b3d'])
-    p.add_argument('--output',type=Path)
-    p.add_argument('--rio',type=int,action='append')
-    args=p.parse_args()
-    print(generar_explorador(args.output) if args.visor=='kp' else generar_b_3d(args.output,rids=args.rio))
+def explorador():
+    fig = go.Figure()
+    identifiers = []
+    adopted = analysis.leer("catalogo_kp.csv").set_index("rid")
+    for rid, item in comparison.cargar_modelos().items():
+        name = f"R{rid:02d} {item['river']}"
+        profile, selected = item["raw"], item["q"]
+        fig.add_trace(go.Scatter(x=profile.chi_m, y=profile.elevacion_m, mode="lines",
+                                 name="DEM", line={"color": "#889ba4", "width": 1.4}))
+        identifiers.append(name)
+        cut = selected.chi_m.iat[0]
+        fig.add_trace(go.Scatter(x=[cut, cut], y=[profile.elevacion_m.min(), profile.elevacion_m.max()],
+                                 mode="lines", name="Inicio del ajuste", line={"dash": "dot", "color": "#888"}))
+        identifiers.append(name)
+        for model, color in zip(item["models"], COLORS):
+            x = np.linspace(cut, selected.chi_m.iat[-1], 600)
+            q = model["n_quiebres"]
+            metric = f"R² {model['R2']:.3f} · RMSE {model['RMSE_m']:.2f} m".replace(".", ",")
+            n = "quiebre" if q == 1 else "quiebres"
+            fig.add_trace(go.Scatter(x=x, y=comparison.prediction(x, model), mode="lines",
+                                     name=f"{q} {n} · {metric}", line={"color": color, "dash": "dash"}))
+            identifiers.append(name)
+        if rid in adopted.index:
+            point = adopted.loc[rid]
+            potential = point.estado_kp == "potencial"
+            fig.add_trace(go.Scatter(x=[point.chi_m], y=[point.z_m], mode="markers",
+                                     name=f"KP {point.estado_kp}",
+                                     marker={"symbol": "star-open" if potential else "star",
+                                             "size": 14, "color": "#a4514e" if potential else "#187d65"}))
+            identifiers.append(name)
+    selector(fig, identifiers, "Perfiles χ y ajustes continuos")
+    fig.update_layout(xaxis_title="χ (m)", yaxis_title="Elevación del DEM (m)")
+    return fig
+
+
+def entorno_dem(source, x, y):
+    requested = source.window(x - 1400, y - 1400, x + 1400, y + 1400)
+    window = requested.round_offsets().round_lengths()
+    cols = rows = 105
+    z = source.read(1, window=window, out_shape=(rows, cols), masked=True,
+                    boundless=True, resampling=Resampling.average)
+    transform = source.window_transform(window)
+    east = transform.c + (np.arange(cols) + .5) * transform.a * window.width / cols
+    north = transform.f + (np.arange(rows) + .5) * transform.e * window.height / rows
+    return east, north, z.filled(np.nan)
+
+
+def posiciones_b(dem=None):
+    cal = analysis.leer("calibraciones_k_por_pt.csv").drop_duplicates(["rid", "mis"])
+    catalog = analysis.leer("catalogo_kp.csv").set_index("rid")
+    fig = go.Figure()
+    identifiers = []
+    with (rasterio.open(dem) if dem else nullcontext()) as raster:
+        if raster and raster.crs.to_epsg() != 32718:
+            raise ValueError("El DEM debe estar en WGS 84 / UTM 18S (EPSG:32718).")
+        for row in cal.itertuples():
+            identifier = f"R{row.rid:02d} {row.rio} · MIS {row.mis}"
+            if raster:
+                east, north, z = entorno_dem(raster, row.x_b_m, row.y_b_m)
+                fig.add_trace(go.Surface(x=east, y=north, z=z, colorscale="Earth",
+                                         showscale=False, opacity=.88, name="TanDEM-X"))
+                identifiers.append(identifier)
+            profile = analysis.perfil(row.rid)
+            fig.add_trace(go.Scatter3d(x=profile.x_utm, y=profile.y_utm, z=profile.elevacion_m,
+                                       mode="lines", line={"color": "#205f92", "width": 4}, name="Cauce"))
+            identifiers.append(identifier)
+            fig.add_trace(go.Scatter3d(x=[row.x_b_m], y=[row.y_b_m], z=[row.z_b_m],
+                                       mode="markers", marker={"size": 6, "color": "#187d65"}, name="Punto B"))
+            identifiers.append(identifier)
+            if row.rid in catalog.index:
+                kp = catalog.loc[row.rid]
+                fig.add_trace(go.Scatter3d(x=[kp.x_utm_m], y=[kp.y_utm_m], z=[kp.z_m],
+                                           mode="markers", marker={"size": 5, "color": "#a4514e"},
+                                           name=f"KP {kp.estado_kp}"))
+                identifiers.append(identifier)
+    selector(fig, identifiers, "Puntos B sobre el cauce")
+    fig.update_layout(scene={"xaxis_title": "Este UTM (m)", "yaxis_title": "Norte UTM (m)",
+                             "zaxis_title": "Elevación del DEM (m)", "aspectmode": "data"})
+    return fig
+
+
+def exportar(output, dem=None):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    for name, fig in [("Explorador_KP", explorador()), ("Visor_B_3D", posiciones_b(dem))]:
+        fig.write_html(output / f"{name}.html", include_plotlyjs=True, full_html=True,
+                       config={"responsive": True, "displaylogo": False}, div_id=name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--salida", type=Path, default=analysis.BASE / "resultados/visores")
+    parser.add_argument("--dem", type=Path, help="Recorte TanDEM-X de 12 m descargado con Git LFS")
+    args = parser.parse_args()
+    exportar(args.salida, args.dem)

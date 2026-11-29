@@ -1,23 +1,34 @@
-# Tablas de presentación de la memoria
+# Tablas de la memoria
 
-Transcripción de las tablas seleccionadas de la memoria final limpia reparada del 7 de noviembre de 2026. Los nombres de archivo describen su contenido y conservan la numeración del documento. Las tablas 15 y 19 añaden la columna `ID KP` con las etiquetas públicas, sin cambiar los datos originales. `indice_tablas.csv` permite relacionarlas sin depender del nombre de una carpeta de trabajo.
+CSV UTF-8 con separador punto y coma. Los encabezados, las cifras y el orden de las filas coinciden con los del Word. La Tabla 6 identifica los cuadernos y módulos de la distribución.
 
-| Tabla | Archivo | Contenido |
-| --- | --- | --- |
-| 8 | [Tabla_08_alturas_dem_y_publicadas.csv](Tabla_08_alturas_dem_y_publicadas.csv) | Alturas y diferencias DEM/catálogo. |
-| 9 | [Tabla_09_k_por_interseccion.csv](Tabla_09_k_por_interseccion.csv) | K_G de cada etiqueta Pₜ y rango nominal. |
-| 10 | [Tabla_10_k_centrales.csv](Tabla_10_k_centrales.csv) | K_G y K_P centrales por río/MIS. |
-| 11 | [Tabla_11_sensibilidad_altura_k.csv](Tabla_11_sensibilidad_altura_k.csv) | Sensibilidad de K_G a H. |
-| 13 | [Tabla_13_k_y_tiempos_calibracion_propia.csv](Tabla_13_k_y_tiempos_calibracion_propia.csv) | K y τ en ríos con calibración propia. |
-| 14 | [Tabla_14_reloca_fronteras.csv](Tabla_14_reloca_fronteras.csv) | C1–C4, tiempos y residuos. |
-| 15 | [Tabla_15_knickpoints_y_tiempos.csv](Tabla_15_knickpoints_y_tiempos.csv) | Los 18 cauces, altura de KP, tiempos y estado. |
-| 16 | [Tabla_16_sensibilidad_altura_tiempos.csv](Tabla_16_sensibilidad_altura_tiempos.csv) | Efecto de H en los tiempos. |
-| 17 | [Tabla_17_reloca_sensibilidad_alturas.csv](Tabla_17_reloca_sensibilidad_alturas.csv) | Altura y donante en Reloca C2. |
-| 18 | [Tabla_18_incision_y_tasas_terrazas.csv](Tabla_18_incision_y_tasas_terrazas.csv) | Incisión B–Pₜ y tasas costeras. |
-| 19 | [Tabla_19_alzamiento_medio_tramo.csv](Tabla_19_alzamiento_medio_tramo.csv) | Desnivel, τ_c y U_KP. |
-| 20 | [Tabla_20_resumen_seis_receptores.csv](Tabla_20_resumen_seis_receptores.csv) | Estadísticos del sur por método/MIS. |
-| 33 | [Tabla_33_origen_temporal_y_recorrido.csv](Tabla_33_origen_temporal_y_recorrido.csv) | Referencias temporales y sensibilidad al recorrido. |
-
-Estas tablas conservan la coma decimal y el redondeo del documento. Los valores ausentes aparecen como raya, igual que en la memoria. Para calcular se utilizan exclusivamente los CSV numéricos de [datos](../datos/README.md), donde un dato numérico ausente se representa por un campo vacío.
-
-Las unidades de K de las tablas 9–14 son ×10⁻⁵ m⁰·²/año; las edades y tiempos están en ka y las tasas en mm/año. Las alturas y distancias verticales se expresan en m; la tabla 33 identifica expresamente s_c en km. La condición potencial se conserva mediante su columna o asterisco original. `Tabla_15` enumera los 18 ríos, incluidos R01 sin K y R07 sin KP.
+- [Tabla 1. Inventario de los 18 cauces](Tabla_01.csv)
+- [Tabla 2. Insumos del análisis y condiciones de uso.](Tabla_02.csv)
+- [Tabla 3. Jerarquía y restricciones de las fuentes cartográficas.](Tabla_03.csv)
+- [Tabla 4. Parámetros de referencia y controles de sensibilidad.](Tabla_04.csv)
+- [Tabla 5. Muestras IRSL de Jara-Muñoz et al](Tabla_05.csv)
+- [Tabla 6. Organización de las etapas del procesamiento científico y función de cada módulo.](Tabla_06.csv)
+- [Tabla 7. Referencias de terraza y geometría de los ocho casos de calibración](Tabla_07.csv)
+- [Tabla 8. Alturas de las ocho referencias de calibración](Tabla_08.csv)
+- [Tabla 9. KG nominal por asociación río–MIS, en ×10⁻⁵ m⁰·²/año](Tabla_09.csv)
+- [Tabla 10. Coeficientes centrales por método y MIS](Tabla_10.csv)
+- [Tabla 11. Efecto de la altura de referencia sobre KG, en ×10⁻⁵ m⁰·²/año](Tabla_11.csv)
+- [Tabla 12. Referencias externas de K y significado de sus intervalos](Tabla_12.csv)
+- [Tabla 13. K y tiempos hasta los KP seleccionados en los cauces con calibración propia](Tabla_13.csv)
+- [Tabla 14. Fronteras alternativas de Reloca con el KP seleccionado](Tabla_14.csv)
+- [Tabla 15. KP adoptados: posición del modelo de tres quiebres con asignación geomorfológica manual, salvo R14 que conserva su posición manual potencial](Tabla_15.csv)
+- [Tabla 16. Sensibilidad de τ al usar la altura del DEM o del catálogo para calibrar KG, con los KP seleccionados y c fijo](Tabla_16.csv)
+- [Tabla 17. Ensayo de altura en Reloca C2, con sus promedios por Pₜ físico en ambos dominios](Tabla_17.csv)
+- [Tabla 18. Relieve, tiempo y alzamiento medio del tramo con KG–5e](Tabla_18.csv)
+- [Tabla 19. Medias de tiempo y alzamiento del tramo en los seis receptores principales del sur: R10, R12, R13, R15, R16 y R18](Tabla_19.csv)
+- [Tabla 20. Tiempos de los seis receptores con KP reconocido del sur por MIS y estimador de K](Tabla_20.csv)
+- [Tabla 21. Cumplimiento de los objetivos específicos y evidencia que sustenta cada respuesta.](Tabla_21.csv)
+- [Tabla 22. Tiempos con cada KG nominal de Pₜ físico y los KP seleccionados, desde c](Tabla_22.csv)
+- [Tabla 23. Tiempos de los nueve receptores con las medias KG y KP de Curanilahue, por MIS](Tabla_23.csv)
+- [Tabla 24. K nominal por fuente de altura y Pₜ, en ×10⁻⁵ m⁰·²/año](Tabla_24.csv)
+- [Tabla 25. Coeficientes y tiempos del contraste uniforme KP al variar la altura de calibración, manteniendo los KP seleccionados y c](Tabla_25.csv)
+- [Tabla 26. Tiempos y alzamiento del tramo con las tres calibraciones en R09–R18](Tabla_26.csv)
+- [Tabla 27. Catálogo de knickpoints adoptado en el estudio](Tabla_27.csv)
+- [Tabla 28. Tiempos de los candidatos comparables y de la selección del estudio, con KG–5e](Tabla_28.csv)
+- [Tabla 29. Sensibilidad al origen temporal con el mismo KP y K](Tabla_29.csv)
+- [Tabla 30. Coordenadas de los KP seleccionados en WGS 84 / UTM 18S y métricas de ajuste del modelo de tres quiebres](Tabla_30.csv)

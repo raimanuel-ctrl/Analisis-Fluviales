@@ -1,0 +1,19 @@
+﻿Río;Estado;Selección;s (km);χ (m);z (m)
+R01;reconocido;Tres quiebres;7,62;985,28;166,88
+R02;reconocido;Tres quiebres;2,33;375,71;68,79
+R03;reconocido;Tres quiebres;1,00;176,24;105,99
+R04;reconocido;Tres quiebres;2,68;566,67;145,82
+R05;reconocido;Tres quiebres;7,99;920,46;59,26
+R06;reconocido;Tres quiebres;47,68;4.652,57;128,40
+R08;reconocido;Tres quiebres;12,20;2.302,17;163,33
+R09;reconocido;Tres quiebres;8,40;1.484,15;200,81
+R10;reconocido;Tres quiebres;9,78;2.602,99;336,05
+R11;potencial;Tres quiebres;19,15;3.361,72;273,16
+R12;reconocido;Tres quiebres;7,78;2.941,81;354,11
+R13;reconocido;Tres quiebres;5,42;1.994,71;289,34
+R14;potencial;Manual;10,80;2.708,06;236,65
+R15;reconocido;Tres quiebres;7,59;1.585,15;159,52
+R16;reconocido;Tres quiebres;20,65;3.305,32;230,64
+R17;potencial;Tres quiebres;9,37;3.480,75;359,78
+R18;reconocido;Tres quiebres;6,53;2.295,12;247,45
+R07;Sin KP;Exploratorio;—;—;—

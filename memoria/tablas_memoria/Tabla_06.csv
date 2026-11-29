@@ -1,0 +1,10 @@
+﻿Etapa;Función
+01_perfiles_y_quiebres.ipynb;Control de los 18 perfiles, recorte del dominio de ajuste y comparación de uno, dos y tres quiebres.
+02_calibracion_y_tiempos.ipynb;Calibraciones por Pₜ, revisión de Reloca C2, tiempos, rangos de sensibilidad y transferencias externas.
+03_tablas_y_figuras.ipynb;Consulta las tablas numeradas y exporta las figuras con la numeración de la memoria.
+04_visores.ipynb;Genera el explorador de perfiles y el visor tridimensional de los puntos B.
+src/piecewise_origin_ftest.py;Rutinas de mínimos cuadrados y búsqueda de los quiebres. El flujo fija de antemano el número de quiebres.
+src/comparar_quiebres.py;Aplica los ajustes continuos y registra la posición, R², RMSE, Mχ y el número de nodos.
+src/analisis.py y src/calcular_adoptados.py;Calculan K, tiempos y alzamiento de tramo desde los insumos derivados y comprueban los resultados de referencia.
+src/graficos_informe.py;Regenera los gráficos con insumos distribuidos y ensambla las láminas del informe.
+src/visores.py;Exporta los HTML con el catálogo adoptado y los modelos de uno a tres quiebres.

@@ -1,0 +1,152 @@
+[
+  {
+    "numero": 1,
+    "archivo": "Tabla_01.csv",
+    "pie": "Tabla 1. Inventario de los 18 cauces. A y L indican el área aportante máxima y la longitud del perfil analizado. El origen temporal c es el punto desde el cual se acumula el tiempo hasta el KP. Su posición se indica mediante sc (distancia a lo largo del cauce desde el inicio del perfil), χc (coordenada χ en ese punto) y zc (elevación del DEM en ese punto). La Tabla 29 compara el tiempo calculado desde c con el obtenido desde el inicio del perfil extraído."
+  },
+  {
+    "numero": 2,
+    "archivo": "Tabla_02.csv",
+    "pie": "Tabla 2. Insumos del análisis y condiciones de uso."
+  },
+  {
+    "numero": 3,
+    "archivo": "Tabla_03.csv",
+    "pie": "Tabla 3. Jerarquía y restricciones de las fuentes cartográficas."
+  },
+  {
+    "numero": 4,
+    "archivo": "Tabla_04.csv",
+    "pie": "Tabla 4. Parámetros de referencia y controles de sensibilidad."
+  },
+  {
+    "numero": 5,
+    "archivo": "Tabla_05.csv",
+    "pie": "Tabla 5. Muestras IRSL de Jara-Muñoz et al. (2015), número de alícuotas, sobredispersión (OD) y selección de las restricciones cronológicas. Las edades medidas se expresan en ka."
+  },
+  {
+    "numero": 6,
+    "archivo": "Tabla_06.csv",
+    "pie": "Tabla 6. Organización de las etapas del procesamiento científico y función de cada módulo."
+  },
+  {
+    "numero": 7,
+    "archivo": "Tabla_07.csv",
+    "pie": "Tabla 7. Referencias de terraza y geometría de los ocho casos de calibración. H corresponde a la elevación del DEM en la referencia de terraza y las edades son asignaciones MIS compartidas."
+  },
+  {
+    "numero": 8,
+    "archivo": "Tabla_08.csv",
+    "pie": "Tabla 8. Alturas de las ocho referencias de calibración. ΔH = HDEM − Hcatálogo. La diferencia porcentual se calcula respecto de Hcatálogo."
+  },
+  {
+    "numero": 9,
+    "archivo": "Tabla_09.csv",
+    "pie": "Tabla 9. KG nominal por asociación río–MIS, en ×10⁻⁵ m⁰·²/año. Los valores repetidos corresponden a una misma intersección. El rango combina los Pₜ retenidos con T ±5 ka y representa sensibilidad geométrica y cronológica."
+  },
+  {
+    "numero": 10,
+    "archivo": "Tabla_10.csv",
+    "pie": "Tabla 10. Coeficientes centrales por método y MIS. K en ×10⁻⁵ m⁰·²/año. Se utiliza el promedio de los K nominales de los Pₜ físicos distintos, sin promediar entre MIS. ΔK = 100 × (KP − KG)/KG. Reloca corresponde aquí al caso uniforme de referencia."
+  },
+  {
+    "numero": 11,
+    "archivo": "Tabla_11.csv",
+    "pie": "Tabla 11. Efecto de la altura de referencia sobre KG, en ×10⁻⁵ m⁰·²/año. Se mantienen B, la edad MIS y la geometría, y se buscan nuevamente los Pₜ con cada altura. El cambio se calcula respecto del escenario DEM. Reloca representa la calibración uniforme."
+  },
+  {
+    "numero": 12,
+    "archivo": "Tabla_12.csv",
+    "pie": "Tabla 12. Referencias externas de K y significado de sus intervalos. Curepto utiliza la tasa ¹⁰Be de CT-3 transferida a su perfil. RS-3 reúne dos ajustes de una misma muestra de Rapel mediante su media aritmética y la envolvente de sus errores reportados. Las referencias litológicas corresponden a Stock y Montgomery (1999)."
+  },
+  {
+    "numero": 13,
+    "archivo": "Tabla_13.csv",
+    "pie": "Tabla 13. K y tiempos hasta los KP seleccionados en los cauces con calibración propia. Los coeficientes se expresan multiplicados por 10⁵ y los tiempos en ka. Reloca conserva C2 y requiere además el K superior de Curanilahue. Chanco dispone de calibración pero permanece sin KP aceptado."
+  },
+  {
+    "numero": 14,
+    "archivo": "Tabla_14.csv",
+    "pie": "Tabla 14. Fronteras alternativas de Reloca con el KP seleccionado. Los tiempos se calculan con los coeficientes de cada calibración y el mismo KP. Se indican los residuos de calibración y la condición no admisible de C1. K inferior multiplicado por 10⁵, tiempos y RMSE en ka."
+  },
+  {
+    "numero": 15,
+    "archivo": "Tabla_15.csv",
+    "pie": "Tabla 15. KP adoptados: posición del modelo de tres quiebres con asignación geomorfológica manual, salvo R14 que conserva su posición manual potencial. Se mantienen R11, R14 y R17 como potenciales. R01 no tiene K y R07 permanece sin KP aceptado. Los tiempos corresponden a MIS 5e; Reloca utiliza C2."
+  },
+  {
+    "numero": 16,
+    "archivo": "Tabla_16.csv",
+    "pie": "Tabla 16. Sensibilidad de τ al usar la altura del DEM o del catálogo para calibrar KG, con los KP seleccionados y c fijo. Cambio respecto de la solución DEM. Reloca se muestra aquí únicamente como contraste uniforme y su solución C2 se conserva en la Tabla 17."
+  },
+  {
+    "numero": 17,
+    "archivo": "Tabla_17.csv",
+    "pie": "Tabla 17. Ensayo de altura en Reloca C2, con sus promedios por Pₜ físico en ambos dominios. La frontera permanece fija. K en ×10⁻⁵ m⁰·²/año, τ y RMSE en ka. El escenario JM es una alternativa de sensibilidad y conserva los tres Pₜ admisibles."
+  },
+  {
+    "numero": 18,
+    "archivo": "Tabla_18.csv",
+    "pie": "Tabla 18. Relieve, tiempo y alzamiento medio del tramo con KG–5e. UKP = Δz/τ y sus límites nominales se expresan en mm/año. Los límites propagan los Pₜ físicos y T ±5 ka con el KP y c fijos; Reloca conserva C2. * KP potencial, fuera de los estadísticos regionales. R01 no tiene K y R07 carece de KP aceptado."
+  },
+  {
+    "numero": 19,
+    "archivo": "Tabla_19.csv",
+    "pie": "Tabla 19. Medias de tiempo y alzamiento del tramo en los seis receptores principales del sur: R10, R12, R13, R15, R16 y R18. Se conserva el mismo catálogo de KP y los mismos orígenes c para las tres calibraciones. Los potenciales R11, R14 y R17 quedan fuera de las medias. Los resultados individuales y sus intervalos se reúnen en la Tabla 26."
+  },
+  {
+    "numero": 20,
+    "archivo": "Tabla_20.csv",
+    "pie": "Tabla 20. Tiempos de los seis receptores con KP reconocido del sur por MIS y estimador de K. Se utiliza el promedio de K del donante. Los extremos, promedios y medianas se expresan en ka. Los KP potenciales de R11, R14 y R17 quedan fuera de estos estadísticos."
+  },
+  {
+    "numero": 21,
+    "archivo": "Tabla_21.csv",
+    "pie": "Tabla 21. Cumplimiento de los objetivos específicos y evidencia que sustenta cada respuesta."
+  },
+  {
+    "numero": 22,
+    "archivo": "Tabla_22.csv",
+    "pie": "Tabla 22. Tiempos con cada KG nominal de Pₜ físico y los KP seleccionados, desde c. Se muestran contrastes uniformes para comparar la calibración. Reloca se presenta aquí como contraste local uniforme, distinto del modelo principal C2 de la Tabla 14. R07 permanece sin KP aceptado."
+  },
+  {
+    "numero": 23,
+    "archivo": "Tabla_23.csv",
+    "pie": "Tabla 23. Tiempos de los nueve receptores con las medias KG y KP de Curanilahue, por MIS. Se utilizan los KP seleccionados, salvo el manual de R14, y los orígenes c conservados. Unidades: ka. * Potencial, fuera de la síntesis principal."
+  },
+  {
+    "numero": 24,
+    "archivo": "Tabla_24.csv",
+    "pie": "Tabla 24. K nominal por fuente de altura y Pₜ, en ×10⁻⁵ m⁰·²/año. «Medio» corresponde al Pₜ intermedio real. Las etiquetas coincidentes se conservan como una misma solución física."
+  },
+  {
+    "numero": 25,
+    "archivo": "Tabla_25.csv",
+    "pie": "Tabla 25. Coeficientes y tiempos del contraste uniforme KP al variar la altura de calibración, manteniendo los KP seleccionados y c. K multiplicado por 10⁵ y τ en ka. El contraste uniforme de Reloca no sustituye a C2."
+  },
+  {
+    "numero": 26,
+    "archivo": "Tabla_26.csv",
+    "pie": "Tabla 26. Tiempos y alzamiento del tramo con las tres calibraciones en R09–R18. τ en Ma y UKP en mm/año. Cada celda presenta el valor central y [mínimo–máximo] de su intervalo propagado. * KP potencial. Los valores de RS-3 se conservan como referencia exploratoria de comunicación personal."
+  },
+  {
+    "numero": 27,
+    "archivo": "Tabla_27.csv",
+    "pie": "Tabla 27. Catálogo de knickpoints adoptado en el estudio. Los 16 puntos del modelo de tres quiebres se asignan manualmente al rasgo geomorfológico de interés. R14 conserva su posición manual potencial. R07 permanece sin KP aceptado."
+  },
+  {
+    "numero": 28,
+    "archivo": "Tabla_28.csv",
+    "pie": "Tabla 28. Tiempos de los candidatos comparables y de la selección del estudio, con KG–5e. R14 conserva el KP manual. R07 se mantiene exploratorio y sin tiempo adoptado; R01 no tiene K. Unidades: ka. * KP potencial."
+  },
+  {
+    "numero": 29,
+    "archivo": "Tabla_29.csv",
+    "pie": "Tabla 29. Sensibilidad al origen temporal con el mismo KP y K. Se compara el recorrido desde el inicio del perfil extraído con el recorrido desde c. Las variaciones se expresan respecto del primer caso. Un cambio de 0 % indica que ambas referencias coinciden en el perfil disponible. Reloca se representa con C2. Tiempos en ka."
+  },
+  {
+    "numero": 30,
+    "archivo": "Tabla_30.csv",
+    "pie": "Tabla 30. Coordenadas de los KP seleccionados en WGS 84 / UTM 18S y métricas de ajuste del modelo de tres quiebres. R² y RMSE se refieren al conjunto de nodos ajustados. Mχ es la pendiente ajustada inmediatamente aguas abajo y aguas arriba del quiebre. En R14 la posición es manual y Chanco carece de KP seleccionado. Se emplearon los mismos nodos que en el ajuste de cada cauce."
+  }
+]

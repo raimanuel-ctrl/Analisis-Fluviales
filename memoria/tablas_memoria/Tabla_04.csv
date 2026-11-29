@@ -1,0 +1,9 @@
+﻿Parámetro;Valor o criterio
+Área mínima de la red visible;1 km²
+"A₀; θ; n";"10⁶ m²; 0,40; 1"
+Modelo de posición de KP;Tres quiebres, cuatro tramos continuos, intercepto libre
+Mínimo por segmento;20 nodos y 1 km longitudinal
+Búsqueda;"16 inicios aleatorios y refinamiento; semilla registrada"
+Correspondencia del KP;Asignación geomorfológica manual del candidato
+Excepción;R14 manual, potencial
+Estados del catálogo;"14 reconocidos, tres potenciales; R07 sin KP aceptado"
